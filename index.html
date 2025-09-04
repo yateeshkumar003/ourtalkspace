@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OurTalkSpace</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- 🌙 Dark Mode Toggle -->
+    <button id="darkToggle" class="dark-toggle">🌙</button>
+
+    <!-- Login Section -->
+    <!-- Login Section -->
+    <section id="loginSection" class="card login-card">
+        <h2 class="login-heading">Welcome Back</h2>
+        <form id="loginForm" class="login-form">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required />
+            </div>
+            <div class="input-group password-wrapper">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required />
+                <span class="toggle-password" onclick="togglePassword()">👁️</span>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+    </section>
+
+
+    <!-- Chat Section -->
+    <section id="chatSection" class="card" style="display: none;">
+        <h2>OurTalkSpace</h2>
+        <div id="chatBox"></div>
+        <div id="typingIndicator" class="typing">Someone is typing...</div>
+        <form id="msgForm">
+            <input type="text" id="msgInput" placeholder="Type your message..." required />
+            <button type="submit">Send</button>
+        </form>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+        <button id="clearChatBtn" class="clear-btn">Clear Chat</button>
+
+    </section>
+
+    <!-- 🔊 Audio Notification -->
+    <!-- <audio id="ding" src="https://www.soundjay.com/buttons/sounds/button-3.mp3" preload="auto"></audio>
+     -->
+    <!-- ✅ Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- ✅ Your logic -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

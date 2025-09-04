@@ -1,0 +1,324 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #FCEAF0;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: background 0.3s ease;
+    scroll-behavior: smooth;
+}
+
+/* Card Layout */
+.card {
+    background: #A8D5E3;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Chat Section Full Height */
+#chatSection {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 90vh;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 1rem;
+}
+
+/* Chat Box */
+#chatBox {
+    flex: 1;
+    min-height: 40vh;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Message Styles */
+.msg {
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    margin: 5px 0;
+    max-width: 75%;
+    word-wrap: break-word;
+    animation: slideIn 0.3s ease;
+}
+
+.sent {
+    align-self: flex-end;
+    background-color: #E4D4FF;
+    /* Soft lavender */
+    color: black;
+    border-radius: 18px 18px 0 18px;
+    padding: 0.75rem 1rem;
+    margin: 8px 0;
+    max-width: 75%;
+    word-wrap: break-word;
+    font-size: 1rem;
+}
+
+.received {
+    align-self: flex-start;
+    background-color: #FFCFE3;
+    /* Soft pink */
+    color: black;
+    border-radius: 18px 18px 18px 0;
+    padding: 0.75rem 1rem;
+    margin: 8px 0;
+    max-width: 75%;
+    word-wrap: break-word;
+    font-size: 1rem;
+}
+
+
+.timestamp {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 6px;
+    text-align: right;
+    display: block;
+}
+
+
+.seen-label {
+    font-size: 0.7rem;
+    color: green;
+    text-align: right;
+}
+
+/* Message Form */
+#msgForm {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+#msgInput {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.logout-btn {
+    margin-top: 1rem;
+    background: #ef4444;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
+.clear-btn {
+    margin-top: 1rem;
+    background-color: #f59e0b;
+    color: white;
+}
+
+.clear-btn:hover {
+    background-color: #d97706;
+}
+
+/* Typing Indicator */
+.typing {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #888;
+    display: none;
+    margin-bottom: 8px;
+    animation: blink 1.2s infinite;
+}
+
+/* Dark Mode */
+.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode .card {
+    background: #1e1e1e;
+}
+
+.dark-mode #chatBox {
+    background: #2e2e2e;
+    border-color: #444;
+}
+
+.dark-mode .sent {
+    background: #1e3a8a;
+    color: white;
+}
+
+.dark-mode .received {
+    background: #78350f;
+    color: white;
+}
+
+/* Dark Mode Toggle Button */
+.dark-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* Animations */
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+    .card {
+        padding: 1rem;
+        width: 95%;
+    }
+
+    #chatBox {
+        height: 40vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    #chatBox {
+        height: 35vh;
+    }
+}
+
+/* Login Enhancements */
+.login-card {
+    background: linear-gradient(135deg, #c1e3f5, #a0cfe6);
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.login-heading {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.input-group label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #374151;
+}
+
+.input-group input {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #2563eb;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #6b7280;
+}
+
+.login-btn {
+    padding: 0.75rem 1.2rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #1e40af;
+}
